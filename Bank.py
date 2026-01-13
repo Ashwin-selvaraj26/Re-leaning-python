@@ -1,51 +1,50 @@
 class Account:
-    
-    listOfTransactions = [] 
-    def __init__(self,name,balance):
+    def __init__(self, name, balance):
+        self.listOfTransactions = []
         self.balance = balance
         self.name = name
-                
-    def checkBalance (self):
+
+    def checkBalance(self):
         print(f"The current balance {self.balance}")
-    
-    def viewTransactionHistory (self):
+
+    def viewTransactionHistory(self):
         i = 1
         print("--- Transaction History ---")
         for transaction in self.listOfTransactions:
             print(f"{i}. {transaction}")
             i += 1
         print("---------------------------")
-            
-        
-class Transaction ():
-    
-    typeOfTransaction = ''
-    def __init__ (self,account,method,amount):
+
+
+class Transaction:
+    typeOfTransaction = ""
+
+    def __init__(self, account, method, amount):
         self.method = method
         self.amount = amount
-        if (method == 1):
+        if method == 1:
             account.balance += amount
             self.typeOfTransaction = "Deposited"
         else:
             account.balance -= amount
             self.typeOfTransaction = "Withdrawn"
-            
+
         account.listOfTransactions.append(self)
-        
+
     def __str__(self):
         return f"{self.typeOfTransaction} : {self.amount}"
-        
-    
-def main ():
-    accountAnnie = Account("Annie",0)
-    while(True):
+
+
+def main():
+    accountAnnie = Account("Annie", 0)
+    while True:
         homeScreen()
         userInput = int(input("Enter input here : "))
-        match (userInput):
+        match userInput:
             case 1:
-                processTransaction(accountAnnie,1)
+                processTransaction(accountAnnie, 1)
             case 2:
-                processTransaction(accountAnnie,2)
+                processTransaction(accountAnnie, 2)
             case 3:
                 accountAnnie.checkBalance()
                 input("Go back : ")
@@ -56,9 +55,9 @@ def main ():
                 return
             case _:
                 print("Enter a valid input.")
-     
-    
-def homeScreen ():
+
+
+def homeScreen():
     print("--- Your Bank ---")
     print("1.Deposit")
     print("2.Withdraw")
@@ -67,10 +66,12 @@ def homeScreen ():
     print("5.Quit")
     print("-----------------")
     print("")
-    
-def processTransaction(account,method):
+
+
+def processTransaction(account, method):
     amount = int(input("Enter amount : "))
-    transaction = Transaction(account,method,amount)
+    transaction = Transaction(account, method, amount)
     print("Success!")
-    
+
+
 main()
